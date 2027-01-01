@@ -1,6 +1,6 @@
 /* Opens the app from its saved copy at once, then checks for a newer one in the background. Only this app's own files: the forecast always comes fresh. */
-const C = 'home-weather-v14';
-const SHELL = ['./', 'app-world.js?v=14', 'world.js?v=14', 'extras.js?v=14', 'plus.js?v=14', 'home.js?v=14', 'sky.js?v=14', 'sky.json?v=14', 'icon-180.png', 'vendor/three.module.min.js', 'vendor/leaflet.js', 'vendor/leaflet.css'];
+const C = 'home-weather-v15';
+const SHELL = ['./', 'app-world.js?v=15', 'world.js?v=15', 'extras.js?v=15', 'plus.js?v=15', 'home.js?v=15', 'sky.js?v=15', 'sky.json?v=15', 'icon-180.png', 'vendor/three.module.min.js', 'vendor/leaflet.js', 'vendor/leaflet.css'];
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(C).then(async (c) => { for (const u of SHELL) { const r = await fetch(new Request(u, { cache: 'no-cache' })); if (!r.ok) throw Error(u); await c.put(u, r); } }).then(() => self.skipWaiting())); });
 self.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k.startsWith('home-weather-v') && k !== C).map((k) => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', (e) => {
