@@ -1,4 +1,4 @@
 /* the parts of the app that are about one home: the place its weather is for, the same general spot in Atlanta as the other apps, and what each stop is called */
 window.HOME0 = { name: 'Home', area: 'Atlanta, GA', lat: 33.86, lon: -84.35, fixed: 1 };
-window.PINS = [['home', 'House'], ['club', 'The club'], ['school', 'School'], ['jos', 'Jo’s'], ['bravos', 'Los Bravos'], ['athens', 'Georgia'], ['truist', 'Braves'], ['benz', 'Falcons'], ['towers', 'King and Queen']];
+window.PINS = [['home', 'House'], ['club', 'The club'], ['school', 'School'], ['jos', 'Jo’s'], ['bravos', 'Los Bravos'], ['athens', 'Athens'], ['truist', 'Braves'], ['benz', 'Falcons'], ['towers', 'King and Queen']];
 window.SPOTS = [['home', 'House'], ['yard', 'Backyard'], ['door', 'Front door', 1], ['club', 'The club'], ['jos', 'Jo’s'], ['bravos', 'Los Bravos'], ['square', 'Cambridge Square'], ['school', 'School'], ['athens', 'Georgia stadium'], ['truist', 'Ballpark'], ['benz', 'Mercedes-Benz Stadium'], ['towers', 'King and Queen'], ['city', 'Skyline']];
