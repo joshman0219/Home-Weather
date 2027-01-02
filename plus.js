@@ -133,7 +133,7 @@ window.PLUS = (() => {
       } else {
         if (cold <= 20) L.push({ s: 3, i: 'house', c: 'ice', t: `Hard freeze ${when(ci)}, ${deg}`, x: `Drip the indoor faucets, open the cabinets under the sinks and cover the outdoor faucets.${C.place === 'mem' ? ' Keep the pool pump running.' : ''}` }); else if (cold <= 32) L.push({ s: cold <= 29 ? 3 : 2, i: 'house', c: 'ice', t: `Freezing ${when(ci)}, ${deg}`, x: 'Unhook the hoses, cover the outdoor faucets and leave the sprinklers off.' });
         if (snow >= 1) L.push({ s: 3, i: 'house', c: 'ice', t: `Snow ${s1.length ? when(s1[0]) : 'soon'}, about ${R(snow)} inch${R(snow) === 1 ? '' : 'es'}`, x: 'Get any errands done before it starts.' });
-        if (rain >= 2) L.push({ s: 2, i: 'house', c: '', t: `About ${rain.toFixed(1).replace('.0', '')} inches of rain ${r1.length ? when(r1[0]) : 'soon'}`, x: 'Clear the gutters and drains first if you can.' });
+        if (rain >= 2) L.push({ s: 2, i: 'house', c: '', t: `About ${rain.toFixed(1).replace('.0', '')} inches of rain ${r1.filter((i) => i < a + 30).pop() - r1[0] > 18 ? 'over the next day' : r1.length ? when(r1[0]) : 'soon'}`, x: 'Clear the gutters and drains first if you can.' });
         if (gust >= 42) L.push({ s: 2, i: 'house', c: '', t: `Gusts near ${R(gust / 5) * 5} mph ${gw}`, x: 'Bring in anything loose outside.' });
       }
       return L.sort((p, q) => q.s - p.s);
